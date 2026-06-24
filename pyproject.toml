@@ -1,0 +1,21 @@
+[project]
+name = "salam_recruitment"
+authors = [
+    { name = "Salam Alliance", email = "it@salam.example" },
+]
+description = "AI CV screening, cross-role redirect, multi-department HOD routing and interview date-negotiation on top of Frappe HR recruitment."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # anthropic is already installed in the bench env for salam_chat.
+    # Pin here too so a fresh bench gets it.
+    "anthropic>=0.39.0",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "salam_recruitment"

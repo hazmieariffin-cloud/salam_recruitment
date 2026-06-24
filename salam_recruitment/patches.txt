@@ -1,0 +1,2 @@
+# Patches added in this section will be executed after migrating to the latest version.
+# Format: path.to.module.function or path.to.module (for execute())
