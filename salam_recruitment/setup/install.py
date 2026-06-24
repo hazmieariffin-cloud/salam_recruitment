@@ -1,19 +1,15 @@
-"""Install / migrate entry points.
-
-Both hooks are idempotent so they can run repeatedly:
-- after_install: first `bench install-app salam_recruitment`
-- after_migrate: every `bench migrate`, so fields/workflow survive upgrades
-"""
+"""Install / migrate entry points (idempotent)."""
 
 import frappe
 
 from salam_recruitment.setup.custom_fields import make_custom_fields
-from salam_recruitment.setup.workflow import make_workflow
+from salam_recruitment.setup.workflow import ensure_roles, remove_old_workflow
 
 
 def _setup():
     make_custom_fields()
-    make_workflow()
+    ensure_roles()
+    remove_old_workflow()  # clean up the obsolete linear workflow if present
 
 
 def after_install():

@@ -33,21 +33,8 @@ scheduler_events = {
     ],
 }
 
-# ---------------------------------------------------------------------------
-# Document events
-# ---------------------------------------------------------------------------
-# When an Interview Feedback is submitted, push the outcome back onto the
-# Job Applicant so the workflow has a single source of truth.
-doc_events = {
-    "Interview Feedback": {
-        "on_submit": "salam_recruitment.api.interview.on_interview_feedback_submit",
-    },
-}
-
-# Fixtures: export the workflow + custom roles created by this app so they can
-# be version-controlled. Custom fields are created in code (setup/custom_fields)
-# rather than as fixtures so they read clearly in the repo.
+# Fixtures: export the custom role so it is version-controlled. Custom fields
+# and the (now removed) workflow are handled in code, not as fixtures.
 fixtures = [
-    {"dt": "Workflow", "filters": [["name", "=", "Job Applicant Recruitment"]]},
     {"dt": "Role", "filters": [["name", "in", ["Recruitment HOD"]]]},
 ]

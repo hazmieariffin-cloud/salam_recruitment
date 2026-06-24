@@ -62,7 +62,7 @@ frappe.ui.form.on("Job Applicant", {
 
         // --- Confirm a proposed interview slot --------------------------
         const slots = (frm.doc.proposed_slots || []).filter((s) => !s.is_confirmed);
-        if (slots.length && !frm.doc.confirmed_interview) {
+        if (slots.length && frm.doc.interview_status === "Awaiting HR Confirmation") {
             frm.add_custom_button(__("Confirm Interview Slot"), () => {
                 const d = new frappe.ui.Dialog({
                     title: __("Confirm Slot"),
@@ -81,7 +81,7 @@ frappe.ui.form.on("Job Applicant", {
                     primary_action(values) {
                         const idx = (values.row_idx || "").split(":")[0];
                         frappe.call({
-                            method: "salam_recruitment.api.interview.confirm_slot",
+                            method: "salam_recruitment.api.candidate_actions.confirm_interview_date",
                             args: { applicant_name: frm.doc.name, row_idx: idx },
                             freeze: true,
                             callback: () => {

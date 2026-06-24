@@ -117,3 +117,44 @@ is already set.
   mapping against your Interview Feedback `result` values.
 - **Test on staging first**, then import existing candidate data via Data
   Import once the custom fields exist.
+
+---
+
+## Phase 1 update — flow logic now lives in ERPNext
+
+The recruitment flow is being reimplemented natively in this app (your decision:
+"move logic into ERPNext"). What changed from the first scaffold:
+
+- **The linear Frappe Workflow was removed.** Your real flow uses three
+  independent status fields, not one linear state. Status now lives in custom
+  fields `hr_decision`, `hod_decision`, and `interview_status`, with legal moves
+  enforced by `transitions.py` (a direct port of your `INTERVIEW_TRANSITIONS`).
+- **Custom fields now mirror your `candidates` table** (see `setup/custom_fields.py`).
+- **Endpoints ported** (`api/candidate_actions.py`): push / override_push /
+  push_bulk / unpush / remove / restore / decide / propose_interview_dates /
+  confirm_interview_date / reschedule_interview / set_reporting_date / rename /
+  set_cv_link / add_notes. Plus `transitions.set_interview_status`,
+  `api/notifications.py` (native bell), `api/redirect.py`, `api/screening.py`.
+
+### Updating the already-installed app on the server
+
+Because v0.0.1 (with the old workflow) is already installed on `salam.local`:
+
+```bash
+cd ~/frappe-bench
+cd apps/salam_recruitment && git pull && cd ../..
+bench --site salam.local migrate        # runs after_migrate: adds new fields, removes old workflow
+bench --site salam.local clear-cache
+bench build --app salam_recruitment
+# restart bench start
+```
+
+`after_migrate` is idempotent: it adds the new custom fields, ensures the
+`Recruitment HOD` role, and deletes the obsolete `Job Applicant Recruitment`
+workflow automatically.
+
+### Still to come
+
+- Phase 3: dashboard / ranking / history data endpoints.
+- Phase 4: port the Salam Portal screens (identical layout) onto ERPNext.
+- Phase 5: data migration + parallel-run cutover.
